@@ -1,0 +1,858 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nimbaero — Drone de prise de vue pliable (Maquette)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0601bcc90116e804===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F4F0EF',
+        'on-primary': '#141313',
+        'primary-container': '#2B2A2A',
+        'on-primary-container': '#E5E2E1',
+        'secondary': '#C9C6C7',
+        'on-secondary': '#1C1B1C',
+        'secondary-container': '#201F20',
+        'on-secondary-container': '#E5E2E1',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'background': '#141313',
+        'on-background': '#E5E2E1',
+        'surface': '#141313',
+        'surface-dim': '#0E0E0E',
+        'surface-bright': '#3A3939',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2B2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E1',
+        'on-surface-variant': '#C8C5CB',
+        'outline': '#919095',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E1',
+        'inverse-on-surface': '#141313',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Barre de progression fine en haut de l'écran -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-0.5 bg-surface-container">
+    <div id="film-progress" class="h-full bg-primary transition-transform duration-surface-enter ease-surface-enter origin-left" style="transform: scaleX(0.14);"></div>
+  </div>
+
+  <!-- 0. En-tête -->
+  <header class="sticky top-0.5 z-40 bg-surface-dim border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#ouverture" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-primary">
+          <path d="M4 8L12 4L20 8L12 12L4 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M4 16L12 12L20 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Nimbaero</span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#film" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Le film</a>
+        <a href="#terrain" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Sur le terrain</a>
+        <a href="#chiffres" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Chiffres</a>
+        <a href="#finitions" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Finitions</a>
+        <a href="#comparer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Comparer</a>
+      </nav>
+
+      <a href="#commander" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span data-design-text-token="label-lg">Commander</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+
+    <!-- 1. Ouverture et film 3D (7 plans en studio noir) -->
+    <section id="ouverture" class="bg-surface-dim border-b border-outline-variant">
+      <div id="film" class="max-w-7xl mx-auto px-gutter-xl pt-gutter-xl pb-section">
+        <!-- Accroche d'ouverture -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mb-gutter-xl">
+          <div class="lg:col-span-8">
+            <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-surface text-balance" data-design-text-token="display-xl">
+              Précis, aérien, silencieux.
+            </h1>
+          </div>
+          <div class="lg:col-span-4 flex flex-col items-start gap-gutter-md">
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Quadricoptère pliable à nacelle caméra 3 axes. Conçu pour la prise de vue en lumière naturelle.
+            </p>
+            <a href="#transition" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              <span data-design-text-token="label-lg">Faire défiler</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Scène du film 3D + menu des chapitres à droite + légende en bas à gauche -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <div class="lg:col-span-9 relative rounded overflow-hidden border border-outline-variant bg-surface-container-lowest">
+            <img id="studio-stage-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDN_McZyjqa-nUOq7FMIVWa6SSbEOpx5GuiHGeS4_OYtSbd1_fYM--Acs3I3gVUqgrsujo0UYP9xMTlWJVJLD6DGaK9wELmTC0egH7HV-QS16iPNEXCkP3cwQ52pkqlY7XYx_CNITftKF29iFD7rkJ5fl6TxKjg2F9GJ6ZSfvBBqfALIw2uGjeWHZhc5UOB2PWeG9RH6E-7XlOoJiDZPc_pFaC3S2fn06l9SDEX3ayWBV7WN83dzDqrORg" alt="Drone Nimbaero en studio noir avec son biseau poli" class="w-full aspect-video object-cover" data-stitch-original-src="b7b2b257dd4a5248===../../images/drone_studio_hero.jpg">
+            <div class="bg-surface-dim border-t border-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs max-w-xl">
+                <span id="chapter-code" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">P1 · Ouverture</span>
+                <h2 id="chapter-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Révélation en studio noir</h2>
+                <p id="chapter-desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Le biseau poli s&#39;illumine en premier le long du châssis replié avant que la lumière ne révèle le drone.
+                </p>
+              </div>
+              <div class="shrink-0">
+                <span id="chapter-metric" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">6,5 s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu vertical des chapitres à droite -->
+          <aside aria-label="Chapitres du film 3D" class="lg:col-span-3 flex flex-col justify-between rounded border border-outline-variant bg-surface-container-low p-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-sm text-on-surface-variant mb-gutter-sm" data-design-text-token="label-sm">Chapitres du film</p>
+              <button type="button" data-chapter="0" class="chapter-btn text-left py-gutter-sm border-b border-primary text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">P1 · Révélation</span>
+              </button>
+              <button type="button" data-chapter="1" class="chapter-btn text-left py-gutter-sm border-b border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">01 · Pliable</span>
+              </button>
+              <button type="button" data-chapter="2" class="chapter-btn text-left py-gutter-sm border-b border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">02 · Nacelle 3 axes</span>
+              </button>
+              <button type="button" data-chapter="3" class="chapter-btn text-left py-gutter-sm border-b border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">03 · Autonomie</span>
+              </button>
+              <button type="button" data-chapter="4" class="chapter-btn text-left py-gutter-sm border-b border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">04 · Capteurs</span>
+              </button>
+              <button type="button" data-chapter="5" class="chapter-btn text-left py-gutter-sm border-b border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">05 · Transmission</span>
+              </button>
+              <button type="button" data-chapter="6" class="chapter-btn text-left py-gutter-sm border-b border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">P7 · Vue de dessus</span>
+              </button>
+            </div>
+            <p class="font-label text-label-sm text-on-surface-variant mt-gutter-lg" data-design-text-token="label-sm">
+              Film précalculé piloté par le défilement. Valeurs techniques provisoires (à confirmer).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Transition : mot géant, vue de dessus, 4 chiffres clés -->
+    <section id="transition" class="bg-surface-container-lowest border-b border-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col items-center gap-gutter-xl">
+        <div class="text-center">
+          <p class="font-display text-display-xl-mobile md:text-display-xl text-on-surface tracking-tight" data-design-text-token="display-xl">NIMBAERO</p>
+        </div>
+
+        <div class="w-full max-w-4xl rounded overflow-hidden border border-outline-variant bg-surface-dim">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2hGNQi9q2FOmm7FL82GR_7CNT7n6_bHdUB6C17BMDR1twMS8AyR2ha6fls9uKmoitVH2NoPV2Qnxa42wpJeAnD1SDtvpOvo57Jxff-3U5PjcqQmi38wvg-FX1j60zBXIA6kNQ6TSY8f7R9uO-hwHvXwh2wEsdDEUChewLM8TTvTWyc06NJSYbSiFXQRn8HfkVM20_VpARXA21tNw8G-YwRBEjiG8PFQeoC4uk9Qapl5XEggULl-A" alt="Vue de dessus du drone Nimbaero bras dépliés avant le décollage" class="w-full aspect-video object-cover" data-stitch-original-src="e7db0332886ff9d3===../../images/drone_top_view.jpg">
+        </div>
+
+        <div class="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+          <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg text-center">
+            <p class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">46 min</p>
+            <p class="font-label text-label-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">Autonomie · à confirmer</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg text-center">
+            <p class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">20 km</p>
+            <p class="font-label text-label-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">Portée · à confirmer</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg text-center">
+            <p class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6K</p>
+            <p class="font-label text-label-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">Définition · à confirmer</p>
+          </div>
+          <div class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg text-center">
+            <p class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">895 g</p>
+            <p class="font-label text-label-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="label-sm">Masse · à confirmer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sur le terrain : 4 scènes dans l'ordre d'une sortie -->
+    <section id="terrain" class="bg-surface py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl">
+        <div class="mb-gutter-xl max-w-2xl">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface mb-gutter-md" data-design-text-token="display-lg">
+            Sur le terrain
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            De l&#39;aube sur la côte jusqu&#39;à l&#39;heure bleue en altitude, une sortie racontée en quatre temps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="rounded overflow-hidden border border-outline-variant bg-surface-container-low flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmdnsyiKpCQtmVhspv9EN3hS01JAlO-oeDPi9az9dWn0__Gft7zQuj_uB5Nm60GHJpnkbDWWLKACjq7Dfo3EacYoghv0b2Nv3S7pi-i1tz-xHpturnVJZAWBlaXkBFa5RrTgK-EvLDqUVPev0yYNI8pfjkCJZMkYTRnffjUgJh7sVIejY42ZT90YfHRqTHw1Y1pQDGzrdp89IpJ5eppCv89Trz7LVlm4AE7V-9q4qlGKOqIgfszu3y6ofNOr4" alt="Falaises côtières au lever du soleil" class="w-full aspect-video object-cover" data-stitch-original-src="01d35ed9ae7e726d===../../images/scene_sunrise_coast.jpg">
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Décoller</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Lever du soleil sur la côte atlantique, déploiement en 12 secondes.</p>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">06:15</span>
+            </div>
+          </article>
+
+          <article class="rounded overflow-hidden border border-outline-variant bg-surface-container-low flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbBuoi3ivSdeYQ3_itWfmtzk5iBG855kSzNDPnHNLqfyIGIqDA3HW4LCKMjt241zglqNNodopnzUTCIh7IYM19DPJ1JSGQ1902F9aLZmBWBfmwEcWYwOJ-VJGrdNu_sn8HABRZaS0krT7f18o_iCEhuLbKZlbK3tV7LmYn643AYybHbm7ueF0pnzqfpARikyIx2uKBQlU33yzbwxSg2kC7fksPkS5pr3vyp23uDBohEyzStvFlmPUqJdLN9xpVT9A" alt="Crête alpine en lumière matinale" class="w-full aspect-video object-cover" data-stitch-original-src="38ff17c9424fbab9===../../images/scene_mountain_morning.jpg">
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Filmer</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Matinée en montagne, nacelle stabilisée face aux rafales d&#39;altitude.</p>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">10:30</span>
+            </div>
+          </article>
+
+          <article class="rounded overflow-hidden border border-outline-variant bg-surface-container-low flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCF57LAJqxJGywpdOjeRBAQGQ1NpAy0Fo4MwTTLuF6KtLcE4EAs8SHFQ2jVwwAVGtfz-6054X5PSZZtNbjhirVGP6Tj1wi-4Fvexp52GKObWGMs_wPv7MaPvnQtD5tX84DleLSHUZbwUlGOwRwzpIeIHaYyjgiLCiIxOUDmu9f4p_nZ9ae2kHN-xnCCqklNYDbPtLAaCrYxFqxhFw5827Ozm1Zbqv_aBahNy8ycXz8V9kX-Q7Tymnks1pPVPi1g4A" alt="Rivière sinueuse dans une vallée boisée en fin d&#39;après-midi" class="w-full aspect-video object-cover" data-stitch-original-src="6b31e3378d960616===../../images/scene_river_afternoon.jpg">
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Suivre</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Fin d&#39;après-midi sur la rivière, détection d&#39;obstacles active sous couvert.</p>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">17:45</span>
+            </div>
+          </article>
+
+          <article class="rounded overflow-hidden border border-outline-variant bg-surface-container-low flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_-TylObn6zBXXud4kEPboIxgo6lz1zScZbKAdm-yHTisFCW2zkniWMji26Y8Xy2lYnagPx9tTZDNry1U14f5vKzBw0u5JcZoz99Ad7sgzGrtEONUyTQWbGPeBP2KnIsmtJZLj1jnfXl6IWdImKa1FaIeupnh1mTFvSXJO-brzASr328J6QxPlW4CVUJmh_CoOQZ7aIXCGY3sMD396smvfu5ZG_j3yR1BRgaDamHj9n7kGP30At5LD" alt="Lac de montagne à l&#39;heure bleue" class="w-full aspect-video object-cover" data-stitch-original-src="f5f5abeb54465f56===../../images/scene_blue_hour.jpg">
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Rentrer</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Heure bleue sur le lac, retour automatique au point de départ.</p>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">20:10</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Chiffres : 6 tuiles techniques -->
+    <section id="chiffres" class="bg-surface-dim py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl">
+        <div class="mb-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+            Chiffres clés
+          </h2>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            Toutes les caractéristiques techniques sont provisoires (à confirmer).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Autonomie</h3>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">à confirmer</p>
+            </header>
+            <div>
+              <p class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">46 min</p>
+              <div class="w-full h-1 bg-surface-container-high rounded-full mt-gutter-md overflow-hidden">
+                <div class="h-full bg-primary w-4/5"></div>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-balance mt-gutter-sm" data-design-text-token="body-md">Temps de vol maximal mesuré sans vent.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Portée vidéo</h3>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">à confirmer</p>
+            </header>
+            <div>
+              <p class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">20 km</p>
+              <p class="font-body text-body-md text-on-surface-variant text-balance mt-gutter-sm" data-design-text-token="body-md">Transmission chiffrée en champ libre (norme CE adaptée).</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Définition</h3>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">à confirmer</p>
+            </header>
+            <div>
+              <p class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">6K 60p</p>
+              <p class="font-body text-body-md text-on-surface-variant text-balance mt-gutter-sm" data-design-text-token="body-md">Enregistrement 10 bits sur capteur grand-angle stabilisé.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Vitesse max</h3>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">à confirmer</p>
+            </header>
+            <div>
+              <p class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">72 km/h</p>
+              <p class="font-body text-body-md text-on-surface-variant text-balance mt-gutter-sm" data-design-text-token="body-md">Mode Sport en ligne droite au niveau de la mer.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Masse</h3>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">à confirmer</p>
+            </header>
+            <div>
+              <p class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">895 g</p>
+              <p class="font-body text-body-md text-on-surface-variant text-balance mt-gutter-sm" data-design-text-token="body-md">Batterie et hélices montées incluses.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Tenue au vent</h3>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">à confirmer</p>
+            </header>
+            <div>
+              <p class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">12 m/s</p>
+              <p class="font-body text-body-md text-on-surface-variant text-balance mt-gutter-sm" data-design-text-token="body-md">Maintien stationnaire stable jusqu&#39;à 43 km/h de vent.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Filmé avec : carrousel des images prises par le drone -->
+    <section id="filme-avec" class="bg-surface py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl">
+        <div class="mb-gutter-xl flex items-end justify-between gap-gutter-lg">
+          <div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">Filmé avec Nimbaero</h2>
+            <p class="font-body text-body-lg text-on-surface-variant mt-gutter-sm" data-design-text-token="body-lg">Images brutes issues du capteur grand-angle.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="carousel-prev" type="button" aria-label="Image précédente" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            </button>
+            <button id="carousel-next" type="button" aria-label="Image suivante" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img id="carousel-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAmdnsyiKpCQtmVhspv9EN3hS01JAlO-oeDPi9az9dWn0__Gft7zQuj_uB5Nm60GHJpnkbDWWLKACjq7Dfo3EacYoghv0b2Nv3S7pi-i1tz-xHpturnVJZAWBlaXkBFa5RrTgK-EvLDqUVPev0yYNI8pfjkCJZMkYTRnffjUgJh7sVIejY42ZT90YfHRqTHw1Y1pQDGzrdp89IpJ5eppCv89Trz7LVlm4AE7V-9q4qlGKOqIgfszu3y6ofNOr4" alt="Prise de vue aérienne au lever du soleil" class="w-full aspect-video object-cover" data-stitch-original-src="01d35ed9ae7e726d===../../images/scene_sunrise_coast.jpg">
+          <div class="p-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <p id="carousel-place" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Côte du Finistère — Lever du jour</p>
+              <p id="carousel-settings" class="font-label text-label-sm text-on-surface-variant tabular-nums mt-gutter-xs" data-design-text-token="label-sm">24 mm · f/2.8 · 1/120 s · ISO 100 · D-Log 10 bits</p>
+            </div>
+            <span id="carousel-counter" class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">1 / 4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Finitions : 3 teintes interactives -->
+    <section id="finitions" class="bg-surface-dim py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+            Trois finitions
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Anodisation mate et biseau poli identique sur chaque version. Choisissez la teinte adaptée à votre environnement de vol.
+          </p>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" data-finish="graphite" aria-label="Finition Graphite" class="finish-btn w-10 h-10 rounded-full bg-surface-container-high border-2 border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></button>
+              <button type="button" data-finish="lunar" aria-label="Finition Gris lunaire" class="finish-btn w-10 h-10 rounded-full bg-outline border border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></button>
+              <button type="button" data-finish="glacier" aria-label="Finition Blanc glacier" class="finish-btn w-10 h-10 rounded-full bg-primary border border-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></button>
+            </div>
+            <p id="finish-label" class="font-title text-title-md text-on-surface mt-gutter-sm" data-design-text-token="title-md">Graphite — Teinte sombre anti-reflets</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          <img id="finish-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBgP3Rso7pltFTLR8tovoi9C-0BOMWqMJqR7sMKbrRlRDmoKTQ_n7Cjlvn0gz2fo81ahl6TdYWGAv5Esd4Tz52E7rmaNH4-kHGkXkighRWy6NI-oOhxkqTGNIpNO53kklhh82G3iFFvIiZC7ewv0McDWJaqFnVUMGGcVcRc6TeHMtuq-OdcNlVmX-b1WxvlftUNq9mDoZuR39FB5731QeBIbtgd8taRUKaoeR86y6KIm6KPiAEv2haaZh-L1ntkQg" alt="Drone Nimbaero finition Graphite" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="501e89a6a9e91ebb===../../images/drone_finish_graphite.jpg">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Comparer : Standard vs Pro + Pack complet -->
+    <section id="comparer" class="bg-surface py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl">
+        <div class="mb-gutter-xl max-w-2xl">
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface mb-gutter-md" data-design-text-token="display-lg">
+            Comparer la gamme
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Deux versions partageant le même châssis pliable, complétées par le Pack complet (batteries et accessoires supplémentaires).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Standard -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded border border-outline-variant bg-surface-container-low p-gutter-xl flex flex-col justify-between gap-gutter-xl h-full">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+                <div>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Nimbaero Standard</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Pour voyager léger et filmer en 4K.</p>
+                </div>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums shrink-0" data-design-text-token="headline-md">1 190 €</p>
+              </header>
+
+              <dl class="flex flex-col gap-gutter-md">
+                <div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Caméra</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">4K 60 ips · à confirmer</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Autonomie</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">40 min · à confirmer</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Portée</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">15 km · à confirmer</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-md">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Capteurs</dt>
+                  <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Avant, arrière, dessous</dd>
+                </div>
+              </dl>
+            </div>
+
+            <footer>
+              <a href="#commander" data-select-version="Nimbaero Standard" class="select-version-btn w-full inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high">
+                <span data-design-text-token="label-lg">Choisir Standard</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Pro -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded border border-primary bg-surface-container-low p-gutter-xl flex flex-col justify-between gap-gutter-xl h-full">
+            <div class="flex flex-col gap-gutter-lg">
+              <header class="flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+                <div>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Nimbaero Pro</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Pour les tournages exigeants en 6K.</p>
+                </div>
+                <p class="font-headline text-headline-md text-on-surface tabular-nums shrink-0" data-design-text-token="headline-md">1 690 €</p>
+              </header>
+
+              <dl class="flex flex-col gap-gutter-md">
+                <div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Caméra</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">6K 60 ips 10 bits · à confirmer</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Autonomie</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">46 min · à confirmer</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Portée</dt>
+                  <dd class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">20 km · à confirmer</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-md">
+                  <dt class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Capteurs</dt>
+                  <dd class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Omnidirectionnels 360°</dd>
+                </div>
+              </dl>
+            </div>
+
+            <footer>
+              <a href="#commander" data-select-version="Nimbaero Pro" class="select-version-btn w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-on-surface">
+                <span data-design-text-token="label-lg">Choisir Pro</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+
+        <div class="mt-gutter-lg rounded border border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Option Pack complet (+ 290 € · à confirmer)</p>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ajoute 2 batteries haute capacité, une station de charge triple et un sac de transport rigide.</p>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">Disponible sur Standard et Pro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Questions fréquentes (6 objections en accordéon exclusif) -->
+    <section id="questions" class="bg-surface-dim py-section border-b border-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-xl">
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface mb-gutter-xl" data-design-text-token="display-lg">
+          Questions fréquentes
+        </h2>
+
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border-t border-outline-variant">
+          <details name="faq-nimbaero" class="group border-b border-outline-variant py-gutter-lg" open>
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md">Faut-il un permis ou une formation pour piloter ce drone ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md pr-gutter-xl">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                En France et dans l&#39;Union européenne, la formation en ligne A1/A3 sur AlphaTango est requise pour les appareils de 250 g à 900 g (à vérifier selon la classe finale et la réglementation DGAC).
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-nimbaero" class="group border-b border-outline-variant py-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md">Faut-il enregistrer le drone, et où peut-on voler ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md pr-gutter-xl">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                L&#39;enregistrement d&#39;exploitant d&#39;UAS est obligatoire. Les vols en catégorie ouverte restent autorisés hors agglomération et zones réglementées (carte Géoportail à consulter avant chaque vol).
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-nimbaero" class="group border-b border-outline-variant py-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md">Combien de temps dure une batterie, et en combien de temps se recharge-t-elle ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md pr-gutter-xl">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Jusqu&#39;à 46 minutes de vol sur la version Pro (40 minutes sur Standard, à confirmer). La recharge complète s&#39;effectue en 55 minutes en USB-C Power Delivery.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-nimbaero" class="group border-b border-outline-variant py-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md">Que se passe-t-il si la liaison avec la radiocommande est perdue ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md pr-gutter-xl">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Après trois secondes sans signal, le drone déclenche un retour automatique au point de décollage à l&#39;altitude de sécurité définie, tout en évitant les obstacles détectés.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-nimbaero" class="group border-b border-outline-variant py-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md">Quelle garantie et quel service après-vente ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md pr-gutter-xl">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Garantie légale de 2 ans en France avec atelier de réparation et pièces détachées (bras, hélices, nacelle) disponibles pendant 5 ans (modalités à confirmer).
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-nimbaero" class="group border-b border-outline-variant py-gutter-lg">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="title-md">Quels délais et quels frais de livraison, et comment faire un retour ?</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md pr-gutter-xl">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Expédition en France métropolitaine sous 48 h ouvrées, livraison suivie offerte et droit de rétractation de 14 jours (conditions définitives à confirmer avant la mise en ligne).
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Commander : configurateur + demande de commande sans faux paiement -->
+    <section id="commander" class="bg-surface py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="rounded overflow-hidden border border-outline-variant bg-surface-dim">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDN_McZyjqa-nUOq7FMIVWa6SSbEOpx5GuiHGeS4_OYtSbd1_fYM--Acs3I3gVUqgrsujo0UYP9xMTlWJVJLD6DGaK9wELmTC0egH7HV-QS16iPNEXCkP3cwQ52pkqlY7XYx_CNITftKF29iFD7rkJ5fl6TxKjg2F9GJ6ZSfvBBqfALIw2uGjeWHZhc5UOB2PWeG9RH6E-7XlOoJiDZPc_pFaC3S2fn06l9SDEX3ayWBV7WN83dzDqrORg" alt="Nimbaero prêt à être commandé" class="w-full aspect-video object-cover" data-stitch-original-src="b7b2b257dd4a5248===../../images/drone_studio_hero.jpg">
+          </div>
+          <div>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">Commander</h2>
+            <p class="font-body text-body-lg text-on-surface-variant mt-gutter-sm text-pretty" data-design-text-token="body-lg">
+              46 min de vol, caméra 6K sur nacelle 3 axes, 895 g pliés. À partir de 1 190 € (à confirmer).
+            </p>
+          </div>
+        </div>
+
+        <form id="order-form" class="lg:col-span-7 rounded border border-outline-variant bg-surface-container-low p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Version</span>
+              <select id="order-version" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="Nimbaero Standard">Nimbaero Standard (1 190 €)</option>
+                <option value="Nimbaero Pro">Nimbaero Pro (1 690 €)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Pack</span>
+              <select id="order-pack" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="Essentiel">Essentiel (inclus)</option>
+                <option value="Pack complet">Pack complet (+ 290 €)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Finition</span>
+              <select id="order-finish" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="Graphite">Graphite</option>
+                <option value="Gris lunaire">Gris lunaire</option>
+                <option value="Blanc glacier">Blanc glacier</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nom complet</span>
+              <input id="order-name" type="text" required placeholder="Camille Laurent" class="w-full rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Adresse e-mail</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-md text-outline absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span>
+                <input id="order-email" type="email" required inputmode="email" placeholder="vous@exemple.fr" class="w-full rounded border border-outline-variant bg-surface-container pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0 focus:outline-none">
+              </div>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Message ou précision (facultatif)</span>
+            <textarea id="order-message" rows="3" placeholder="Questions sur la disponibilité ou la livraison..." class="w-full rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+          </label>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm">
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              Maquette : aucun paiement en ligne. Prépare un e-mail récapitulatif vers contact@nimbaero.com.
+            </p>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+              <span data-design-text-token="label-lg">Envoyer la demande</span>
+            </button>
+          </div>
+
+          <p id="order-feedback" class="font-body text-body-md text-on-surface hidden" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. Pied de page -->
+  <footer class="bg-surface-dim py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl border-b border-outline-variant pb-gutter-xl">
+        <div>
+          <p class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Nimbaero</p>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Maquette produit — Version 0.2 (non indexée).</p>
+        </div>
+        <div>
+          <p class="font-label text-label-lg text-on-surface mb-gutter-sm" data-design-text-token="label-lg">Coordonnées (à compléter)</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">contact@nimbaero.com</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">+33 1 00 00 00 00 · Annecy, France</p>
+        </div>
+        <div>
+          <p class="font-label text-label-lg text-on-surface mb-gutter-sm" data-design-text-token="label-lg">Informations légales (à rédiger)</p>
+          <ul class="flex flex-wrap gap-gutter-md font-body text-body-md text-on-surface-variant">
+            <li><a href="#questions" class="hover:text-on-surface" data-design-text-token="body-md">Mentions légales</a></li>
+            <li><a href="#questions" class="hover:text-on-surface" data-design-text-token="body-md">Confidentialité</a></li>
+            <li><a href="#questions" class="hover:text-on-surface" data-design-text-token="body-md">CGV</a></li>
+            <li><a href="#questions" class="hover:text-on-surface" data-design-text-token="body-md">Livraison et retours</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">© 2026 Nimbaero — Maquette locale de démonstration.</p>
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Direction A · Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="b7b2b257dd4a5248===../../images/drone_studio_hero.jpg|||501e89a6a9e91ebb===../../images/drone_finish_graphite.jpg|||b7b2b257dd4a5248===../../images/drone_studio_hero.jpg|||0f5c3ff3dbf8857e===../../images/drone_finish_lunar.jpg|||501e89a6a9e91ebb===../../images/drone_finish_graphite.jpg|||b7b2b257dd4a5248===../../images/drone_studio_hero.jpg|||e7db0332886ff9d3===../../images/drone_top_view.jpg|||01d35ed9ae7e726d===../../images/scene_sunrise_coast.jpg|||38ff17c9424fbab9===../../images/scene_mountain_morning.jpg|||6b31e3378d960616===../../images/scene_river_afternoon.jpg|||f5f5abeb54465f56===../../images/scene_blue_hour.jpg|||501e89a6a9e91ebb===../../images/drone_finish_graphite.jpg|||0f5c3ff3dbf8857e===../../images/drone_finish_lunar.jpg|||f45c1a9e0d24cc7c===../../images/drone_finish_glacier.jpg">
+    (function () {
+      const chapters = [
+        { code: 'P1 · Ouverture', title: 'Révélation en studio noir', desc: "Le biseau poli s'illumine en premier le long du châssis replié avant que la lumière ne révèle le drone.", metric: '6,5 s', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDN_McZyjqa-nUOq7FMIVWa6SSbEOpx5GuiHGeS4_OYtSbd1_fYM--Acs3I3gVUqgrsujo0UYP9xMTlWJVJLD6DGaK9wELmTC0egH7HV-QS16iPNEXCkP3cwQ52pkqlY7XYx_CNITftKF29iFD7rkJ5fl6TxKjg2F9GJ6ZSfvBBqfALIw2uGjeWHZhc5UOB2PWeG9RH6E-7XlOoJiDZPc_pFaC3S2fn06l9SDEX3ayWBV7WN83dzDqrORg', progress: 0.14 },
+        { code: '01 · Pliable', title: 'Quatre bras repliables', desc: 'Les quatre bras se déploient sans outil pour passer du format sac à dos au vol stabilisé.', metric: '895 g', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBgP3Rso7pltFTLR8tovoi9C-0BOMWqMJqR7sMKbrRlRDmoKTQ_n7Cjlvn0gz2fo81ahl6TdYWGAv5Esd4Tz52E7rmaNH4-kHGkXkighRWy6NI-oOhxkqTGNIpNO53kklhh82G3iFFvIiZC7ewv0McDWJaqFnVUMGGcVcRc6TeHMtuq-OdcNlVmX-b1WxvlftUNq9mDoZuR39FB5731QeBIbtgd8taRUKaoeR86y6KIm6KPiAEv2haaZh-L1ntkQg', progress: 0.28 },
+        { code: '02 · Nacelle 3 axes', title: 'Caméra stabilisée grand-angle', desc: 'Une nacelle mécanique à trois axes isole le capteur des vibrations et des rafales latérales.', metric: '6K 60p', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDN_McZyjqa-nUOq7FMIVWa6SSbEOpx5GuiHGeS4_OYtSbd1_fYM--Acs3I3gVUqgrsujo0UYP9xMTlWJVJLD6DGaK9wELmTC0egH7HV-QS16iPNEXCkP3cwQ52pkqlY7XYx_CNITftKF29iFD7rkJ5fl6TxKjg2F9GJ6ZSfvBBqfALIw2uGjeWHZhc5UOB2PWeG9RH6E-7XlOoJiDZPc_pFaC3S2fn06l9SDEX3ayWBV7WN83dzDqrORg', progress: 0.42 },
+        { code: '03 · Autonomie', title: 'Logement batterie intégré', desc: 'Batterie haute densité verrouillée dans le châssis pour des séquences continues sans coupure.', metric: '46 min', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZbAJluKHxY17ufvfn9u5U2x-k9UoVwGzLrF5e-k8kZeKHhzapfOIOrwF13turejzr7r5khrYmIsgew1k59bd0j_l-fXbOFtQYMwi4PR68QigevqzWbo6Z_iIdJSqobFod87yicCoSyNt8INHAdP_BZwHO0ewH_HGXp6d0_OFAZjEd16ZNDF0bOsDR3DN0hq9AXb-iXFHeGdDHS_A217p_GPVRQz_ZsoMw2wPOA7uCYsbhOQW65fSr6RkpjQ', progress: 0.56 },
+        { code: '04 · Capteurs', title: "Détection d'obstacles", desc: 'Capteurs optiques répartis à l’avant, à l’arrière, sur les côtés et sous le châssis.', metric: '360°', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBgP3Rso7pltFTLR8tovoi9C-0BOMWqMJqR7sMKbrRlRDmoKTQ_n7Cjlvn0gz2fo81ahl6TdYWGAv5Esd4Tz52E7rmaNH4-kHGkXkighRWy6NI-oOhxkqTGNIpNO53kklhh82G3iFFvIiZC7ewv0McDWJaqFnVUMGGcVcRc6TeHMtuq-OdcNlVmX-b1WxvlftUNq9mDoZuR39FB5731QeBIbtgd8taRUKaoeR86y6KIm6KPiAEv2haaZh-L1ntkQg', progress: 0.70 },
+        { code: '05 · Transmission', title: 'Liaison longue portée', desc: 'Antennes intégrées aux bras avant pour un retour vidéo net jusqu’à 20 km en champ libre.', metric: '20 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDN_McZyjqa-nUOq7FMIVWa6SSbEOpx5GuiHGeS4_OYtSbd1_fYM--Acs3I3gVUqgrsujo0UYP9xMTlWJVJLD6DGaK9wELmTC0egH7HV-QS16iPNEXCkP3cwQ52pkqlY7XYx_CNITftKF29iFD7rkJ5fl6TxKjg2F9GJ6ZSfvBBqfALIw2uGjeWHZhc5UOB2PWeG9RH6E-7XlOoJiDZPc_pFaC3S2fn06l9SDEX3ayWBV7WN83dzDqrORg', progress: 0.85 },
+        { code: 'P7 · Vue de dessus', title: 'Prêt pour le décollage', desc: 'La caméra monte à la verticale du drone avant que les hélices ne lancent la transition.', metric: 'Décollage', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA2hGNQi9q2FOmm7FL82GR_7CNT7n6_bHdUB6C17BMDR1twMS8AyR2ha6fls9uKmoitVH2NoPV2Qnxa42wpJeAnD1SDtvpOvo57Jxff-3U5PjcqQmi38wvg-FX1j60zBXIA6kNQ6TSY8f7R9uO-hwHvXwh2wEsdDEUChewLM8TTvTWyc06NJSYbSiFXQRn8HfkVM20_VpARXA21tNw8G-YwRBEjiG8PFQeoC4uk9Qapl5XEggULl-A', progress: 1.0 }
+      ];
+
+      const chapterBtns = document.querySelectorAll('.chapter-btn');
+      const progressEl = document.getElementById('film-progress');
+      const stageImg = document.getElementById('studio-stage-img');
+      const cCode = document.getElementById('chapter-code');
+      const cTitle = document.getElementById('chapter-title');
+      const cDesc = document.getElementById('chapter-desc');
+      const cMetric = document.getElementById('chapter-metric');
+
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-chapter'));
+          const ch = chapters[idx];
+          if (!ch) return;
+          cCode.textContent = ch.code;
+          cTitle.textContent = ch.title;
+          cDesc.textContent = ch.desc;
+          cMetric.textContent = ch.metric;
+          stageImg.src = ch.img;
+          progressEl.style.transform = 'scaleX(' + ch.progress + ')';
+          chapterBtns.forEach((b) => {
+            b.classList.remove('border-primary', 'text-on-surface');
+            b.classList.add('border-outline-variant', 'text-on-surface-variant');
+          });
+          btn.classList.remove('border-outline-variant', 'text-on-surface-variant');
+          btn.classList.add('border-primary', 'text-on-surface');
+        });
+      });
+
+      const slides = [
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAmdnsyiKpCQtmVhspv9EN3hS01JAlO-oeDPi9az9dWn0__Gft7zQuj_uB5Nm60GHJpnkbDWWLKACjq7Dfo3EacYoghv0b2Nv3S7pi-i1tz-xHpturnVJZAWBlaXkBFa5RrTgK-EvLDqUVPev0yYNI8pfjkCJZMkYTRnffjUgJh7sVIejY42ZT90YfHRqTHw1Y1pQDGzrdp89IpJ5eppCv89Trz7LVlm4AE7V-9q4qlGKOqIgfszu3y6ofNOr4', place: 'Côte du Finistère — Lever du jour', settings: '24 mm · f/2.8 · 1/120 s · ISO 100 · D-Log 10 bits' },
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrDbBuoi3ivSdeYQ3_itWfmtzk5iBG855kSzNDPnHNLqfyIGIqDA3HW4LCKMjt241zglqNNodopnzUTCIh7IYM19DPJ1JSGQ1902F9aLZmBWBfmwEcWYwOJ-VJGrdNu_sn8HABRZaS0krT7f18o_iCEhuLbKZlbK3tV7LmYn643AYybHbm7ueF0pnzqfpARikyIx2uKBQlU33yzbwxSg2kC7fksPkS5pr3vyp23uDBohEyzStvFlmPUqJdLN9xpVT9A', place: 'Massif du Mont-Blanc — Matinée', settings: '24 mm · f/4.0 · 1/250 s · ISO 100 · D-Log 10 bits' },
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrCF57LAJqxJGywpdOjeRBAQGQ1NpAy0Fo4MwTTLuF6KtLcE4EAs8SHFQ2jVwwAVGtfz-6054X5PSZZtNbjhirVGP6Tj1wi-4Fvexp52GKObWGMs_wPv7MaPvnQtD5tX84DleLSHUZbwUlGOwRwzpIeIHaYyjgiLCiIxOUDmu9f4p_nZ9ae2kHN-xnCCqklNYDbPtLAaCrYxFqxhFw5827Ozm1Zbqv_aBahNy8ycXz8V9kX-Q7Tymnks1pPVPi1g4A', place: "Gorges de l'Ardèche — Fin d'après-midi", settings: '24 mm · f/2.8 · 1/100 s · ISO 200 · D-Log 10 bits' },
+        { img: 'https://lh3.googleusercontent.com/aida/ALJJyrC_-TylObn6zBXXud4kEPboIxgo6lz1zScZbKAdm-yHTisFCW2zkniWMji26Y8Xy2lYnagPx9tTZDNry1U14f5vKzBw0u5JcZoz99Ad7sgzGrtEONUyTQWbGPeBP2KnIsmtJZLj1jnfXl6IWdImKa1FaIeupnh1mTFvSXJO-brzASr328J6QxPlW4CVUJmh_CoOQZ7aIXCGY3sMD396smvfu5ZG_j3yR1BRgaDamHj9n7kGP30At5LD', place: "Lac d'Annecy — Heure bleue", settings: '24 mm · f/2.8 · 1/50 s · ISO 400 · D-Log 10 bits' }
+      ];
+      let slideIdx = 0;
+      const cImg = document.getElementById('carousel-img');
+      const cPlace = document.getElementById('carousel-place');
+      const cSettings = document.getElementById('carousel-settings');
+      const cCounter = document.getElementById('carousel-counter');
+
+      function renderSlide() {
+        const s = slides[slideIdx];
+        cImg.src = s.img;
+        cPlace.textContent = s.place;
+        cSettings.textContent = s.settings;
+        cCounter.textContent = (slideIdx + 1) + ' / ' + slides.length;
+      }
+      document.getElementById('carousel-prev').addEventListener('click', () => {
+        slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+        renderSlide();
+      });
+      document.getElementById('carousel-next').addEventListener('click', () => {
+        slideIdx = (slideIdx + 1) % slides.length;
+        renderSlide();
+      });
+
+      const finishes = {
+        graphite: { label: 'Graphite — Teinte sombre anti-reflets', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBgP3Rso7pltFTLR8tovoi9C-0BOMWqMJqR7sMKbrRlRDmoKTQ_n7Cjlvn0gz2fo81ahl6TdYWGAv5Esd4Tz52E7rmaNH4-kHGkXkighRWy6NI-oOhxkqTGNIpNO53kklhh82G3iFFvIiZC7ewv0McDWJaqFnVUMGGcVcRc6TeHMtuq-OdcNlVmX-b1WxvlftUNq9mDoZuR39FB5731QeBIbtgd8taRUKaoeR86y6KIm6KPiAEv2haaZh-L1ntkQg', value: 'Graphite' },
+        lunar: { label: 'Gris lunaire — Anodisation minérale neutre', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZbAJluKHxY17ufvfn9u5U2x-k9UoVwGzLrF5e-k8kZeKHhzapfOIOrwF13turejzr7r5khrYmIsgew1k59bd0j_l-fXbOFtQYMwi4PR68QigevqzWbo6Z_iIdJSqobFod87yicCoSyNt8INHAdP_BZwHO0ewH_HGXp6d0_OFAZjEd16ZNDF0bOsDR3DN0hq9AXb-iXFHeGdDHS_A217p_GPVRQz_ZsoMw2wPOA7uCYsbhOQW65fSr6RkpjQ', value: 'Gris lunaire' },
+        glacier: { label: 'Blanc glacier — Haute visibilité en ciel couvert', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBx3XcQ_JKtJ5lcAAjzZvoLTLx-_hD1H5lBwlbTj7saQkbiVHw3RaNPKXyJ-RKGf_XTk2EeU1F-xcvrzrFMpJfzObV8yGlrLRBBK3nJFBHW_uePLo8dQTFX6kLHJLgVNHqWFnU8_JJ5_I-ZNgQcskjZctaSauuaj9obZlnjo8SuC4TFCkP9EMtKonGPa49juUf6QDJJTq7jMVjMapkPt0jvLJHeo7lKZn6FC56iqV5UqcF8g965KE9oi-wiCK8a', value: 'Blanc glacier' }
+      };
+      const finishBtns = document.querySelectorAll('.finish-btn');
+      const finishImg = document.getElementById('finish-img');
+      const finishLabel = document.getElementById('finish-label');
+      const orderFinish = document.getElementById('order-finish');
+
+      finishBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-finish');
+          const f = finishes[key];
+          if (!f) return;
+          finishImg.src = f.img;
+          finishLabel.textContent = f.label;
+          orderFinish.value = f.value;
+          finishBtns.forEach((b) => {
+            b.classList.remove('border-2', 'border-primary');
+            b.classList.add('border', 'border-outline-variant');
+          });
+          btn.classList.remove('border', 'border-outline-variant');
+          btn.classList.add('border-2', 'border-primary');
+        });
+      });
+
+      document.querySelectorAll('.select-version-btn').forEach((link) => {
+        link.addEventListener('click', () => {
+          const ver = link.getAttribute('data-select-version');
+          if (ver) document.getElementById('order-version').value = ver;
+        });
+      });
+
+      document.getElementById('order-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ver = document.getElementById('order-version').value;
+        const pack = document.getElementById('order-pack').value;
+        const fin = document.getElementById('order-finish').value;
+        const name = document.getElementById('order-name').value.trim();
+        const email = document.getElementById('order-email').value.trim();
+        const feedback = document.getElementById('order-feedback');
+        feedback.textContent = 'Demande préparée pour ' + name + ' (' + email + ') : ' + ver + ', ' + pack + ', finition ' + fin + '. Aucun paiement effectué dans cette maquette.';
+        feedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

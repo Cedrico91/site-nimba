@@ -1,0 +1,6 @@
+{
+  "name": "Nimbaero — Drone de prise de vue pliable",
+  "description": "Page produit studio interactive pour Nimbaero, quadricoptère pliable à nacelle caméra 3 axes conçu pour la prise de vue en lumière naturelle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
