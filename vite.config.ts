@@ -4,8 +4,10 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
+    // GitHub Pages sert le site sous /site-nimba/
+    base: command === 'build' ? '/site-nimba/' : '/',
     plugins: [
       react(),
       tailwindcss(),

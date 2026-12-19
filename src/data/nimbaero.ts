@@ -2,13 +2,15 @@ export type FinishKey = 'graphite' | 'lunar' | 'glacier';
 export type DroneVersion = 'Nimbaero Standard' | 'Nimbaero Pro';
 export type PackOption = 'Essentiel' | 'Pack complet';
 
+const BASE = import.meta.env.BASE_URL;
+
 export const IMAGES = {
-  studioHero: '/src/assets/images/nimbaero_studio_hero_1797673841368.jpg',
-  topView: '/src/assets/images/nimbaero_top_view_1797673840637.jpg',
-  coastSunrise: '/src/assets/images/nimbaero_coast_sunrise_1797673841615.jpg',
-  mountainMorning: '/src/assets/images/nimbaero_mountain_morning_1797673843446.jpg',
-  riverAfternoon: '/src/assets/images/nimbaero_river_afternoon_1797673843416.jpg',
-  blueHour: '/src/assets/images/nimbaero_blue_hour_1797673843268.jpg',
+  studioHero: `${BASE}src/assets/images/nimbaero_studio_hero_1797673841368.jpg`,
+  topView: `${BASE}src/assets/images/nimbaero_top_view_1797673840637.jpg`,
+  coastSunrise: `${BASE}src/assets/images/nimbaero_coast_sunrise_1797673841615.jpg`,
+  mountainMorning: `${BASE}src/assets/images/nimbaero_mountain_morning_1797673843446.jpg`,
+  riverAfternoon: `${BASE}src/assets/images/nimbaero_river_afternoon_1797673843416.jpg`,
+  blueHour: `${BASE}src/assets/images/nimbaero_blue_hour_1797673843268.jpg`,
 } as const;
 
 export interface FilmChapter {
